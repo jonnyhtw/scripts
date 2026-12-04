@@ -5,6 +5,8 @@ alias l='ls -lrthF'
 # Simple shortcut
 alias ll='ls -lhF'
 # Simple shortcut
+alias la='ls -lhFa'
+# Simple shortcut
 alias gcon='rose suite-gcontrol'
 alias c='clear -x 2>/dev/null || printf "\033[H\033[2J"'
 # Go to ~/roses
