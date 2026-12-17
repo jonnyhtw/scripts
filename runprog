@@ -71,12 +71,20 @@ for task_name in "${!latest_tasks[@]}"; do
     found_task=1
     echo "task name is -------> ${task_name} (${cycle_point})"
 
-    last_stat=$(grep -sh 'Atm_Step: Timestep' "$pe_dir"/*0 2>/dev/null | tail -n 1)
+    pe_files=()
+    for pe_file in "$pe_dir"/*0 "$pe_dir"/*/*0; do
+        [[ -f "$pe_file" ]] && pe_files+=("$pe_file")
+    done
+
+    last_stat=""
+    if ((${#pe_files[@]})); then
+        last_stat=$(grep -h 'Atm_Step: Timestep' "${pe_files[@]}" | tail -n 1)
+    fi
 
     if [[ -n "$last_stat" ]]; then
         echo "    $last_stat"
     else
-        echo "      (Timestep info not found in pe_output/*0)"
+        echo "      (Timestep info not found in pe_output/*0 or pe_output/*/*0)"
     fi
 done
 
